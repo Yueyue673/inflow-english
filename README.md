@@ -4,9 +4,9 @@
 ![Chrome MV3](https://img.shields.io/badge/Chrome-MV3-4285F4)
 ![License: MIT](https://img.shields.io/badge/License-MIT-7f8c8d)
 
-InFlow English 是一个 Chrome 扩展。看英文 YouTube 视频时，它会读取当前播放器里已有的字幕轨道，先显示中文、再显示英文；按 `S` 可以重放当前这一整句字幕。
+InFlow English 是一个 Chrome 扩展。看英文 YouTube 视频时，它会读取当前播放器里已有的字幕轨道，中文在上，英文在下。按 `S` 就能重听当前这句。
 
-它不会先等 Python、`yt-dlp`、语音识别或模型跑完才出字幕。如果视频没有可用的字幕轨道，YouTube 会继续播放，InFlow 只给出一次有时限、可以重试的提示。
+看字幕和重听只需扩展。如果播放器没提供可用字幕，视频会照常播放，InFlow 会在超时后提示你重试。
 
 ![YouTube 视频上的 InFlow 中英字幕](docs/images/youtube-subtitles.png)
 
@@ -27,9 +27,9 @@ InFlow English 是一个 Chrome 扩展。看英文 YouTube 视频时，它会读
 
 - 一开始就会显示状态，不是一个藏起来的加载点。
 - 主行是中文字幕，下面一行是英文。
-- 按 `S`，或点安静的重放控件，会重放当前这一整句字幕。
+- 按 `S` 或点重放按钮，可以重听当前这一整句。
 - 广告期间字幕会收起，正片回来后再显示。
-- 在同一页里切到下一支视频时，会换掉上一支的字幕状态，不会带到下一支。
+- 在 YouTube 里接着看下一条视频，字幕也会随之切换。
 - 没有字幕轨道或网络失败时，会在固定时限内结束处理；字幕出问题不会暂停原视频。
 - 不需要在本机再跑一个后端。
 
@@ -49,15 +49,7 @@ same-document switch  13–264 ms
 
 自动教学暂停默认是关的。要开的话，需要在弹窗里单独打开；只有这时才会申请访问本机服务。
 
-已经有核验过的本机学习包时，流程是：
-
-```text
-explicit opt-in
-→ 8 seconds of continuous, visible, non-ad playback
-→ preloaded natural phrase at a safe pause boundary
-→ natural audio → expression + current sense → natural audio
-→ 看清了，继续
-```
+如果本机已有通过校验的学习包，打开学习后，让正片在前台连续播放 8 秒。遇到合适的停顿，InFlow 会播放准备好的短语原声，显示这个表达在当前句子里的意思，再放一次原声。点 **看清了，继续** 就能接着看。
 
 ![InFlow 的自然短语学习卡片](docs/images/learning-card.png)
 
@@ -140,7 +132,7 @@ python tools/build_extension.py --store-first-upload
 <details>
 <summary>English</summary>
 
-InFlow English is a Chrome extension for ordinary English YouTube watch pages. It reads caption tracks already available to the current player, shows Chinese first and English second, and replays the current complete caption segment with `S`. It does not wait for Python, `yt-dlp`, ASR, or a model before showing captions. If a video has no supported track, YouTube keeps playing and InFlow shows a bounded, retryable error.
+InFlow English is a Chrome extension for ordinary English YouTube watch pages. It reads caption tracks already available to the current player, shows Chinese first and English second, and replays the current complete caption segment with `S`. It does not wait for Python, `yt-dlp`, ASR, or a model before showing captions. If a video has no supported track, YouTube keeps playing and InFlow stops waiting and offers a retry.
 
 This is a public source **alpha**, marked **Pre-release** on GitHub, and is not in the Chrome Web Store. Download `InFlow-English-Chrome-0.2.7.zip` and its checksum from the matching [GitHub Release](https://github.com/Yueyue673/inflow-english/releases), extract it to a stable folder, load that folder as an unpacked extension in `chrome://extensions`, then open a watch page and refresh already-open tabs. A status should appear near the video within one second. Full steps: [installation guide](docs/INSTALL.md).
 
