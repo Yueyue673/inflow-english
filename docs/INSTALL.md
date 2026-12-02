@@ -2,7 +2,7 @@
 
 ## Current status
 
-The repository release is a **public source alpha**. It can be installed for testing, but it is not yet a one-click Chrome Web Store product.
+The current **alpha** is available on [GitHub Releases](https://github.com/Yueyue673/inflow-english/releases). To try it, load it into Chrome in Developer mode.
 
 The standalone caption/replay feature needs only the Chrome extension. The experimental local learning backend is optional.
 
@@ -28,10 +28,10 @@ If those signals do not appear, see [Troubleshooting](TROUBLESHOOTING.md).
 
 ## Update an alpha build
 
-1. Download and extract the new version over a **new folder**.
+1. Download the new version and extract it into a **new folder**.
 2. In `chrome://extensions`, remove the old unpacked entry or point **Load unpacked** at the new folder.
 3. Refresh already-open YouTube tabs so Chrome injects the new content script.
-4. Open the extension popup and verify the version on the extension details page.
+4. In `chrome://extensions`, choose **Details** on the InFlow card and check its version number.
 
 Chrome does not automatically update unpacked extensions from GitHub Releases.
 

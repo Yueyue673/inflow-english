@@ -11,7 +11,7 @@ The visible status should appear within one second after the content document st
 
 ## `InFlow 需要查看`
 
-Click the status to read the bounded error.
+Click the status beside the video to see the error code.
 
 - `youtube_caption_tracks_missing`: the player has not exposed a supported caption track. If YouTube captions appear later, choose `重试字幕`.
 - `youtube_supported_caption_track_missing`: tracks exist, but no English or Chinese track is available.
@@ -23,7 +23,7 @@ In every case the original video and YouTube's own captions continue. InFlow doe
 
 ## Captions are duplicated
 
-InFlow temporarily uses YouTube captions only while preparing its own display. It closes only the native caption state that it opened itself. If duplicate captions remain, toggle YouTube captions off manually and report the video URL and language setting.
+InFlow may turn on YouTube captions while it prepares the bilingual lines. It turns them back off if it switched them on. If duplicate captions remain, toggle YouTube captions off manually and report the video URL and language setting.
 
 ## `InFlow 等正片`
 
@@ -49,11 +49,11 @@ The local service already has one heavy task running and four waiting. It return
 
 ## Learning failed once
 
-Automatic retries are circuit-broken for that canonical video URL. InFlow keeps captions active and offers `重试学习`. Only that explicit action sends `force_retry:true`.
+After a learning attempt fails, InFlow stops retrying that video and keeps its captions on. Choose `重试学习` to try again. This sends `force_retry:true`.
 
 ## Another tab owns learning
 
-InFlow will not silently steal a session from another document. Use `接管学习` only if you want the current tab to become the writer. The previous tab becomes stale through the owner-epoch check.
+Choose `接管学习` to record learning actions in the current tab. Once it takes over, the previous tab can no longer write to that session.
 
 ## Reporting a bug
 

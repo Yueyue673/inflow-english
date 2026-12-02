@@ -19,7 +19,7 @@
     <section class="setting-row auto-row">
       <div>
         <strong>自动用于英语视频</strong>
-        <p>先加载中英字幕；本机学习服务连接后，连续观看 8 秒才准备学习。</p>
+        <p>字幕会先显示。开启本机学习后，看满连续 8 秒正片才会准备学习卡。</p>
       </div>
       <label class="switch"><input id="autoMode" type="checkbox"><span></span></label>
     </section>
@@ -33,7 +33,7 @@
     <fieldset id="learningSettings">
       <legend>本机学习（实验）</legend>
       <label class="learning-toggle">
-        <span><strong>允许自动教学暂停</strong><small>默认关闭。开启后，当前视频 URL、播放位置和学习操作会交给本机服务；默认使用离线翻译，连续观看 8 秒才准备。</small><small>若服务管理员显式启用 Google/OpenAI 等网络翻译，英文字幕会按该配置发送到相应服务。</small></span>
+        <span><strong>允许自动教学暂停</strong><small>默认关闭。开启后，本机学习服务会收到当前视频 URL、播放位置和你的学习操作。默认使用离线翻译。</small><small>如果管理员另外启用了 Google、OpenAI 等在线翻译，英文字幕会发给所选服务。</small></span>
         <span class="switch"><input id="autoLearning" type="checkbox"><span></span></span>
       </label>
       <div id="frequencySettings">
@@ -43,7 +43,7 @@
           <label><input type="radio" name="frequency" value="medium"><span>中</span></label>
           <label><input type="radio" name="frequency" value="high"><span>高</span></label>
         </div>
-        <p class="note">只控制暂停密度；候选不足时会少做。</p>
+        <p class="note">这里调整视频多久暂停一次。适合练习的短语少，暂停次数也会少。</p>
       </div>
     </fieldset>
 
